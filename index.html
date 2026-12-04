@@ -8,139 +8,6 @@
     <style>
         body {
             margin: 0;
-            background-color: #000000;
-            color: #FFF200;
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
-
-        .artist-banners {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1000px;
-    margin: 16px auto 0;
-    padding: 0 12px;
-}
-
-        .artist-banners img,
-        .artist-banner-placeholder {
-            display: block;
-            width: 100%;
-            aspect-ratio: 640 / 300;
-            border-radius: 999px;
-        }
-
-        .artist-banners img {
-            height: auto;
-        }
-
-        .artist-banner-placeholder {
-            display: grid;
-            place-items: center;
-            background: #303030;
-            color: #fff;
-        }
-
-        h1 {
-            font-size: 48px;
-            font-weight: 900;
-            letter-spacing: 4px;
-            margin: 0;
-        }
-
-        h2 {
-            color: #fecf8d;
-            text-align: center;
-        }
-
-        .youtube-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box;
-            width: 320px;
-            max-width: 100%;
-            height: 55px;
-            margin: 12px auto;
-            padding: 15px 30px;
-            background-color: #FFCC99;
-            color: #222222;
-            text-decoration: none;
-            font-size: 20px;
-            font-weight: bold;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
-
-        .youtube-button:hover {
-            background-color: #FFB366;
-            transform: scale(1.05);
-        }
-    </style>
-</head>
-
-<body>
-
-
-    <table class="artist-banners" role="presentation">
-        <tr>
-            <td><span class="artist-banner-placeholder">Chris Brown</span></td>
-            <td>
-                
-                <a href="wiz/wiz.html">
-    <img src="./wiz_icon.jpg"
-         alt="Wiz Khalifaのプロフィールと代表曲"
-         width="640" height="300">
-</a>
-            </td>
-            <td><span class="artist-banner-placeholder">Rihanna</span></td>
-        </tr>
-    </table>
-
-    <h2>🎵 MUSIC VIDEO</h2>
-    <p>お気に入りの一曲を見つけよう。ミュージックビデオで、音楽をもっと楽しもう。</p>
-
-    <div>
-        <a class="youtube-button"
-           href="https://youtu.be/6suO7L6BPEc"
-           target="_blank"
-           rel="noopener noreferrer">
-            ▶ Chris Brown feat. Tyga - Holla At Me
-        </a>
-
-        <a class="youtube-button"
-           href="https://www.youtube.com/watch?v=ND5Irwk9osE"
-           target="_blank"
-           rel="noopener noreferrer">
-            ▶ Wiz Khalifa - Get Your Shit
-        </a>
-
-        <a class="youtube-button"
-           href="https://www.youtube.com/watch?v=zPB6oKRmwFM"
-           target="_blank"
-           rel="noopener noreferrer">
-            ▶ Skrillex - Smoke
-        </a>
-    </div>
-</body>
-</html>
-トップ画像の下に クリス → ウィズ → リアーナ の順で並ぶよ。中央は角丸の画像で、クリック先は wiz/wiz.html。そのページがまだ準備中でも、トップのバナー表示は先に確認できるよ。
-
-もう一回全部ソース書き直せる？
-うん。下を丸ごとコピーして、index.html の中身を置き換えてね。wiz_icon(1).webp と dope-vibes-banner.jpg は、index.html と同じフォルダに置く前提だよ。
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DOPE VIBES</title>
-
-    <style>
-        body {
-            margin: 0;
             background-color: #000;
             color: #fff200;
             font-family: Arial, sans-serif;
@@ -169,27 +36,28 @@
             margin: 16px auto 0;
         }
 
-        .artist-banners a,
-        .artist-banner-placeholder {
+        .artist-banner {
             display: grid;
             place-items: center;
+            box-sizing: border-box;
+            min-width: 0;
             aspect-ratio: 640 / 300;
             border-radius: 999px;
-            overflow: hidden;
+            background-color: #303030;
         }
 
-        .artist-banners img {
+        .artist-banner img {
             display: block;
             width: 100%;
             height: auto;
+            border-radius: inherit;
         }
 
         .artist-banner-placeholder {
-            background-color: #303030;
+            padding: 0 4px;
             color: #fff;
             font-size: clamp(12px, 2vw, 18px);
             font-weight: bold;
-            padding: 0 4px;
         }
 
         h2 {
@@ -232,23 +100,23 @@
        target="_blank"
        rel="noopener noreferrer"
        aria-label="Wiz Khalifaの「Black and Yellow」公式MVを別タブで開く">
-        <img src="dope-vibes-banner.jpg"
+        <img src="./dope-vibes-banner.jpg"
              alt="DOPE VIBES"
              width="1920"
              height="800">
     </a>
 
     <nav class="artist-banners" aria-label="アーティスト">
-        <span class="artist-banner-placeholder">Chris Brown</span>
+        <span class="artist-banner artist-banner-placeholder">Chris Brown</span>
 
-        <a href="wiz/wiz.html">
-            <img src="wiz_icon(1).webp"
+        <a class="artist-banner" href="./wiz/wiz.html">
+            <img src="./wiz_icon.jpg"
                  alt="Wiz Khalifaのプロフィールと代表曲"
                  width="640"
                  height="300">
         </a>
 
-        <span class="artist-banner-placeholder">Rihanna</span>
+        <span class="artist-banner artist-banner-placeholder">Rihanna</span>
     </nav>
 
     <section class="music-videos" aria-labelledby="music-video-heading">
