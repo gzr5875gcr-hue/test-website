@@ -14,25 +14,16 @@
             text-align: center;
         }
 
-        .artist-photo {
-            display: block;
-            width: 100%;
-            height: auto;
-            margin: 0 auto;
-        }
-
         .artist-banners {
-            width: 100%;
-            max-width: 1920px;
-            margin: 16px auto 0;
-            table-layout: fixed;
-            border-collapse: collapse;
-        }
-
-        .artist-banners td {
-            width: 33.3333%;
-            padding: 0;
-        }
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1000px;
+    margin: 16px auto 0;
+    padding: 0 12px;
+}
 
         .artist-banners img,
         .artist-banner-placeholder {
@@ -98,12 +89,12 @@
         <tr>
             <td><span class="artist-banner-placeholder">Chris Brown</span></td>
             <td>
+                
                 <a href="wiz/wiz.html">
-                    <img src="wiz_icon.jpg"
-                         alt="Wiz Khalifaのプロフィールと代表曲"
-                         width="640"
-                         height="300">
-                </a>
+    <img src="./wiz_icon.jpg"
+         alt="Wiz Khalifaのプロフィールと代表曲"
+         width="640" height="300">
+</a>
             </td>
             <td><span class="artist-banner-placeholder">Rihanna</span></td>
         </tr>
