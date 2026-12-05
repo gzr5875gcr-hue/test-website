@@ -160,5 +160,35 @@
             ▶ Skrillex - Smoke
         </a>
     </section>
+    <script>
+let audioContext;
+
+document.querySelectorAll(".artist-banners a.artist-banner").forEach((link) => {
+    link.addEventListener("pointerdown", async (event) => {
+        if (event.button !== 0 || !window.AudioContext) return;
+
+        audioContext ??= new AudioContext();
+        try {
+            await audioContext.resume();
+        } catch {
+            return;
+        }
+
+        const now = audioContext.currentTime;
+        const tone = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+
+        tone.type = "sine";
+        tone.frequency.setValueAtTime(660, now);
+        volume.gain.setValueAtTime(0.06, now);
+        volume.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+        tone.connect(volume);
+        volume.connect(audioContext.destination);
+        tone.start(now);
+        tone.stop(now + 0.09);
+    });
+});
+</script
 </body>
 </html>
