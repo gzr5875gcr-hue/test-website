@@ -91,26 +91,16 @@
             background-color: #ffb366;
             transform: scale(1.05);
         }
-        .artist-banner {
-    transition: transform 120ms ease, box-shadow 120ms ease;
+        .artist-banners a.artist-banner:hover {
+    box-shadow: 0 0 18px 3px #ffe600;
 }
 
-.artist-banner:active {
+.artist-banners a.artist-banner:active {
     transform: scale(0.96);
-    box-shadow: 0 0 16px rgba(255, 230, 0, 0.8);
-}
-
-.artist-banner:focus-visible {
-    outline: 2px solid #ffe600;
-    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .artist-banner {
-        transition: none;
-    }
-
-    .artist-banner:active {
+    .artist-banners a.artist-banner:active {
         transform: none;
     }
 }
