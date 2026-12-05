@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DOPE VIBES</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            color: #fff200;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .top-banner {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .top-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .artist-banners {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            width: calc(100% - 24px);
+            max-width: 1000px;
+            margin: 16px auto 0;
+        }
+
+        .artist-banner {
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            min-width: 0;
+            aspect-ratio: 640 / 300;
+            border-radius: 999px;
+            background-color: #303030;
+        }
+
+        .artist-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: inherit;
+        }
+
+        .artist-banner-placeholder {
+            padding: 0 4px;
+            color: #fff;
+            font-size: clamp(12px, 2vw, 18px);
+            font-weight: bold;
+        }
+
+        h2 {
+            color: #fecf8d;
+        }
+
+        .music-videos {
+            padding: 0 12px 18px;
+        }
+
+        .youtube-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            width: 320px;
+            max-width: 100%;
+            min-height: 55px;
+            margin: 12px auto;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background-color: #ffcc99;
+            color: #222;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .youtube-button:hover {
+            background-color: #ffb366;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <a class="top-banner"
+       href="https://www.youtube.com/watch?v=UePtoxDhJSw"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Wiz Khalifaの「Black and Yellow」公式MVを別タブで開く">
+        <img src="./wiz-hero.png"
+             alt="DOPE VIBES"
+             width="1920"
+             height="800">
+    </a>
+
+    <nav class="artist-banners" aria-label="アーティスト">
+        <span class="artist-banner artist-banner-placeholder">Chris Brown</span>
+
+        <a class="artist-banner" href="./wiz/wiz.html">
+            <img src="./wiz_icon.png"
+                 alt="Wiz Khalifaのプロフィールと代表曲"
+                 width="640"
+                 height="300">
+        </a>
+
+        <span class="artist-banner artist-banner-placeholder">Rihanna</span>
+    </nav>
+
+    <section class="music-videos" aria-labelledby="music-video-heading">
+        <h2 id="music-video-heading">🎵 MUSIC VIDEO</h2>
+        <p>お気に入りの一曲を見つけよう。ミュージックビデオで、音楽をもっと楽しもう。</p>
+
+        <a class="youtube-button"
+           href="https://youtu.be/6suO7L6BPEc"
+           target="_blank"
+           rel="noopener noreferrer">
+            ▶ Chris Brown feat. Tyga - Holla At Me
+        </a>
+
+        <a class="youtube-button"
+           href="https://www.youtube.com/watch?v=ND5Irwk9osE"
+           target="_blank"
+           rel="noopener noreferrer">
+            ▶ Wiz Khalifa - Get Your Shit
+        </a>
+
+        <a class="youtube-button"
+           href="https://www.youtube.com/watch?v=zPB6oKRmwFM"
+           target="_blank"
+           rel="noopener noreferrer">
+            ▶ Skrillex - Smoke
+        </a>
+    </section>
+</body>
+</html>
