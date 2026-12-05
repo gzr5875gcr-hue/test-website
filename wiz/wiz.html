@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DOPE VIBES</title>
+    <title>DOPE VIBES | Wiz Khalifa</title>
 
     <style>
         body {
             margin: 0;
-            background-color: #000;
+            background: #000;
             color: #fff200;
             font-family: Arial, sans-serif;
             text-align: center;
@@ -21,43 +21,64 @@
             margin: 0 auto;
         }
 
-        .top-banner img {
+        .top-banner img,
+        .wiz-smoke-link img {
             display: block;
             width: 100%;
             height: auto;
         }
 
-        .artist-banners {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
-            width: calc(100% - 24px);
-            max-width: 1000px;
-            margin: 16px auto 0;
-        }
-
-        .artist-banner {
-            display: grid;
-            place-items: center;
-            box-sizing: border-box;
-            min-width: 0;
-            aspect-ratio: 640 / 300;
-            border-radius: 999px;
-            background-color: #303030;
-        }
-
-        .artist-banner img {
+        .wiz-smoke-link {
+            position: relative;
             display: block;
-            width: 100%;
-            height: auto;
-            border-radius: inherit;
+            width: min(100%, 760px);
+            margin: 24px auto;
+            overflow: hidden;
+            background: #000;
         }
 
-        .artist-banner-placeholder {
-            padding: 0 4px;
-            color: #fff;
-            font-size: clamp(12px, 2vw, 18px);
-            font-weight: bold;
+        a:focus-visible {
+            outline: 3px solid #fff200;
+            outline-offset: -3px;
+        }
+
+        .wiz-smoke {
+            position: absolute;
+            top: 26.5%;
+            left: 40%;
+            width: 26%;
+            height: 12%;
+            pointer-events: none;
+            opacity: 0;
+            background:
+                radial-gradient(ellipse at 60% 55%, #ffffff88, transparent 58%),
+                radial-gradient(ellipse at 34% 42%, #dce8ff66, transparent 53%);
+            filter: blur(5px);
+            animation: wiz-smoke-rise 5s linear infinite;
+        }
+
+        .wiz-smoke + .wiz-smoke {
+            animation-delay: -2.5s;
+        }
+
+        @keyframes wiz-smoke-rise {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(.2);
+            }
+
+            20% {
+                opacity: .7;
+            }
+
+            65% {
+                opacity: .35;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-175%, -160%) rotate(-25deg) scale(1.55);
+            }
         }
 
         h2 {
@@ -79,68 +100,79 @@
             margin: 12px auto;
             padding: 10px 16px;
             border-radius: 8px;
-            background-color: #ffcc99;
+            background: #ffcc99;
             color: #222;
             font-size: 20px;
             font-weight: bold;
             text-decoration: none;
-            transition: background-color 0.3s, transform 0.3s;
+            transition: background-color .3s, transform .3s;
         }
 
         .youtube-button:hover {
-            background-color: #ffb366;
+            background: #ffb366;
             transform: scale(1.05);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .wiz-smoke {
+                animation: none;
+            }
+
+            .youtube-button {
+                transition: none;
+            }
+
+            .youtube-button:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
 
 <body>
-    <a class="top-banner"
-       href="https://www.youtube.com/watch?v=UePtoxDhJSw"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Wiz Khalifaの「Black and Yellow」公式MVを別タブで開く">
-        <img src="./wiz-hero.png"
-             alt="DOPE VIBES"
-             width="1920"
-             height="800">
-    </a>
+    <main>
+        <a class="top-banner"
+           href="https://www.youtube.com/watch?v=UePtoxDhJSw"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Wiz Khalifaの「Black and Yellow」公式MVを別タブで開く">
+            <img src="./wiz-hero.png"
+                 alt="Wiz Khalifaと観客、ピッツバーグの黄色い橋">
+        </a>
 
-    <nav class="artist-banners" aria-label="アーティスト">
         <a class="wiz-smoke-link"
-       href="https://item.rakuten.co.jp/grvv/niliqhinic60-liq-1105/?scid=af_pc_etc&amp;sc2id=af_109_1_10000237"
-       aria-label="楽天の商品ページを開く">
-        <img src="./wiz-smoke.png" alt="黒い背景にWiz Khalifa">
-        <span class="wiz-smoke" aria-hidden="true"></span>
-    </a>
-
-    <section class="music-videos" aria-labelledby="music-video-heading">
-    </nav>
-
-    <section class="music-videos" aria-labelledby="music-video-heading">
-        <h2 id="music-video-heading">🎵 MUSIC VIDEO</h2>
-        <p>お気に入りの一曲を見つけよう。ミュージックビデオで、音楽をもっと楽しもう。</p>
-
-        <a class="youtube-button"
-           href="https://youtu.be/6suO7L6BPEc"
-           target="_blank"
-           rel="noopener noreferrer">
-            ▶ Chris Brown feat. Tyga - Holla At Me
+           href="https://item.rakuten.co.jp/grvv/niliqhinic60-liq-1105/?scid=af_pc_etc&amp;sc2id=af_109_1_10000237"
+           aria-label="楽天の商品ページを開く">
+            <img src="./wiz-smoke.png" alt="黒い背景のWiz Khalifa">
+            <span class="wiz-smoke" aria-hidden="true"></span>
+            <span class="wiz-smoke" aria-hidden="true"></span>
         </a>
 
-        <a class="youtube-button"
-           href="https://www.youtube.com/watch?v=ND5Irwk9osE"
-           target="_blank"
-           rel="noopener noreferrer">
-            ▶ Wiz Khalifa - Get Your Shit
-        </a>
+        <section class="music-videos" aria-labelledby="music-video-heading">
+            <h2 id="music-video-heading">🎵 MUSIC VIDEO</h2>
+            <p>お気に入りの一曲を見つけよう。ミュージックビデオで、音楽をもっと楽しもう。</p>
 
-        <a class="youtube-button"
-           href="https://www.youtube.com/watch?v=zPB6oKRmwFM"
-           target="_blank"
-           rel="noopener noreferrer">
-            ▶ Skrillex - Smoke
-        </a>
-    </section>
+            <a class="youtube-button"
+               href="https://youtu.be/6suO7L6BPEc"
+               target="_blank"
+               rel="noopener noreferrer">
+                ▶ Chris Brown feat. Tyga - Holla At Me
+            </a>
+
+            <a class="youtube-button"
+               href="https://www.youtube.com/watch?v=ND5Irwk9osE"
+               target="_blank"
+               rel="noopener noreferrer">
+                ▶ Wiz Khalifa - Get Your Shit
+            </a>
+
+            <a class="youtube-button"
+               href="https://www.youtube.com/watch?v=zPB6oKRmwFM"
+               target="_blank"
+               rel="noopener noreferrer">
+                ▶ Skrillex - Smoke
+            </a>
+        </section>
+    </main>
 </body>
 </html>
