@@ -161,34 +161,42 @@
         </a>
     </section>
     <script>
-let audioContext;
+(() => {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
 
-document.querySelectorAll(".artist-banners a.artist-banner").forEach((link) => {
-    link.addEventListener("pointerdown", async (event) => {
-        if (event.button !== 0 || !window.AudioContext) return;
+    let audioContext;
 
-        audioContext ??= new AudioContext();
-        try {
-            await audioContext.resume();
-        } catch {
-            return;
-        }
+    document.querySelectorAll(".artist-banners a.artist-banner").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
+                event.shiftKey || event.altKey || link.target === "_blank") return;
 
-        const now = audioContext.currentTime;
-        const tone = audioContext.createOscillator();
-        const volume = audioContext.createGain();
+            event.preventDefault();
+            setTimeout(() => window.location.assign(link.href), 220);
 
-        tone.type = "sine";
-        tone.frequency.setValueAtTime(660, now);
-        volume.gain.setValueAtTime(0.06, now);
-        volume.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            try {
+                audioContext ??= new Audio();
+                audioContext.resume().then(() => {
+                    const now = audioContext.currentTime;
+                    const tone = audioContext.createOscillator();
+                    const volume = audioContext.createGain();
 
-        tone.connect(volume);
-        volume.connect(audioContext.destination);
-        tone.start(now);
-        tone.stop(now + 0.09);
+                    tone.frequency.value = 660;
+                    volume.gain.setValueAtTime(0.15, now);
+                    volume.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+                    tone.connect(volume);
+                    volume.connect(audioContext.destination);
+                    tone.start(now);
+                    tone.stop(now + 0.1);
+                }).catch(console.warn);
+            } catch (error) {
+                console.warn(error);
+            }
+        });
     });
-});
-</script
+})();
+</script>
 </body>
 </html>
