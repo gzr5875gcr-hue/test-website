@@ -38,15 +38,13 @@
     margin: 0 auto 8px;
 }
 
-.discography-table .youtube-button {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    box-sizing: border-box;
-    margin: 6px 0;
-    padding: 7px 12px;
-    font-size: 0.9rem;
-    white-space: normal;
+.discography-table .youtube-button 
+    .discography-table th {
+    text-align: left;
+}
+
+.discography-table th img {
+    margin: 0 0 8px;
 }
         body {
             margin: 0;
