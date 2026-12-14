@@ -28,59 +28,6 @@
             height: auto;
         }
 
-        .wiz-smoke-link {
-            position: relative;
-            display: block;
-            width: min(100%, 380px);
-            margin: 24px auto;
-            overflow: hidden;
-            background: #000;
-        }
-
-        a:focus-visible {
-            outline: 3px solid #fff200;
-            outline-offset: -3px;
-        }
-
-        .wiz-smoke {
-            position: absolute;
-            top: 26.5%;
-            left: 40%;
-            width: 26%;
-            height: 12%;
-            pointer-events: none;
-            opacity: 0;
-            background:
-                radial-gradient(ellipse at 60% 55%, #ffffff88, transparent 58%),
-                radial-gradient(ellipse at 34% 42%, #dce8ff66, transparent 53%);
-            filter: blur(5px);
-            animation: wiz-smoke-rise 5s linear infinite;
-        }
-
-        .wiz-smoke + .wiz-smoke {
-            animation-delay: -2.5s;
-        }
-
-        @keyframes wiz-smoke-rise {
-            0% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(.2);
-            }
-
-            20% {
-                opacity: .7;
-            }
-
-            65% {
-                opacity: .35;
-            }
-
-            100% {
-                opacity: 0;
-                transform: translate(-175%, -160%) rotate(-25deg) scale(1.55);
-            }
-        }
-
         h2 {
             color: #fecf8d;
         }
