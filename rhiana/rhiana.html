@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DOPE VIBES | rhiana</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: #fff200;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .top-banner {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .top-banner img,
+        .wiz-smoke-link img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .wiz-smoke-link {
+            position: relative;
+            display: block;
+            width: min(100%, 380px);
+            margin: 24px auto;
+            overflow: hidden;
+            background: #000;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #fff200;
+            outline-offset: -3px;
+        }
+
+        .wiz-smoke {
+            position: absolute;
+            top: 26.5%;
+            left: 40%;
+            width: 26%;
+            height: 12%;
+            pointer-events: none;
+            opacity: 0;
+            background:
+                radial-gradient(ellipse at 60% 55%, #ffffff88, transparent 58%),
+                radial-gradient(ellipse at 34% 42%, #dce8ff66, transparent 53%);
+            filter: blur(5px);
+            animation: wiz-smoke-rise 5s linear infinite;
+        }
+
+        .wiz-smoke + .wiz-smoke {
+            animation-delay: -2.5s;
+        }
+
+        @keyframes wiz-smoke-rise {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(.2);
+            }
+
+            20% {
+                opacity: .7;
+            }
+
+            65% {
+                opacity: .35;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-175%, -160%) rotate(-25deg) scale(1.55);
+            }
+        }
+
+        h2 {
+            color: #fecf8d;
+        }
+
+        .music-videos {
+            padding: 0 12px 18px;
+        }
+
+        .youtube-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            width: 320px;
+            max-width: 100%;
+            min-height: 55px;
+            margin: 12px auto;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #ffcc99;
+            color: #222;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color .3s, transform .3s;
+        }
+
+        .youtube-button:hover {
+            background: #ffb366;
+            transform: scale(1.05);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .wiz-smoke {
+                animation: none;
+            }
+
+            .youtube-button {
+                transition: none;
+            }
+
+            .youtube-button:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <a class="top-banner"
+           href="https://youtu.be/pa14VNsdSYM?si=22lWQhM5UBdJESAm"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="rhianaの「Only Girl」公式MVを別タブで開く">
+            <img src="./rhiana_top.png" alt="リアーナのトップバナー">
+        </a>
+
+          padding: 25px 20px;">
+<style>
+  .umbrella-stage {
+    position: relative;
+    width: min(100%, 640px);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #222;
+  }
+
+  .umbrella-dancer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .umbrella-dancer img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+</style>
+
+<div class="umbrella-stage">
+  <div class="umbrella-dancer">
+    <img src="./umbrella-closed.png" alt="傘を閉じたリアーナ">
+    <img src="./umbrella-pose.pig" alt="ポーズをとるリアーナ" hidden>
+    <img src="./umbrella-open.ping" alt="左上に傘を開いたリアーナ" hidden>
+  </div>
+</div>
+
+<button type="button" id="umbrella-play">傘を開く</button>
+
+<script>
+  const dancer = document.querySelector(".umbrella-dancer");
+  const frames = [...dancer.querySelectorAll("img")];
+  const play = document.querySelector("#umbrella-play");
+  const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+  function showFrame(index) {
+    frames.forEach((frame, i) => {
+      frame.hidden = i !== index;
+    });
+  }
+
+  play.addEventListener("click", async () => {
+    play.disabled = true;
+
+    try {
+      showFrame(0);
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        await dancer.animate(
+          [
+            { transform: "translateX(100%)" },
+            { transform: "translateX(0)" }
+          ],
+          { duration: 450, easing: "ease-out" }
+        ).finished;
+
+        showFrame(1);
+        await wait(140);
+      }
+
+      showFrame(2);
+    } finally {
+      play.disabled = false;
+    }
+  });
+</script>
+
+        <section class="music-videos" aria-labelledby="music-video-heading">
+            <h2 id="music-video-heading">Profile</h2>
+            <section class="music-videos" aria-labelledby="music-video-heading">
+
+    
+
+    <img src="./obi.png"
+         alt=""
+         width="1920"
+         height="20"
+         style="width: 100%; height: 20px; display: block;">
+
+    <div style="color: #ffffff;
+                font-size: 15px;
+                line-height: 2;
+                text-align: left;
+              
+        <p>ピッツバーグを拠点とするラッパー、ウィズ・カリファは2005年にデビュー。2007年にワーナー・ブラザーズと契約し、「Say Yeah」で注目を集めた。その後インディーズに戻り、アルバム『Deal or No Deal』やミックステープ『Kush &amp; Orange Juice』で支持を広げた。</p>
+
+<p>アトランティックとの契約後、2010年に発表した「Black and Yellow」が全米1位を獲得。地元ピッツバーグを象徴する黒と黄色を歌ったこの曲は、世界各地でリメイクされ、社会現象を巻き起こすほどの大ヒットとなった。</p>
+
+    </div>
+
+</section>
+<h2 id="discography-heading">Discography</h2>
+    <img class="discography-obi" src="./obi.png" alt="" width="1920" height="20">
+
+<table class="discography-table" aria-labelledby="discography-heading">
+    <tbody>
+        <tr>
+            <th scope="row" style="text-align: left;">
+                <img src="./jake01.png" alt="" width="150" height="150"
+                     style="display: block; margin: 0 0 8px;">
+                Rolling Papers
+            </th>
+            <td>
+                <a class="youtube-button" href="https://www.youtube.com/watch?v=UePtoxDhJSw"
+                   target="_blank" rel="noopener noreferrer">▶ Black and Yellow</a>
+                <a class="youtube-button" href="https://www.youtube.com/watch?v=UhQz-0QVmQ0"
+                   target="_blank" rel="noopener noreferrer">▶ Roll Up</a>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row" style="text-align: left;">
+                <img src="./jake02.png" alt="" width="150" height="150"
+                     style="display: block; margin: 0 0 8px;">
+                Blacc Hollywood
+            </th>
+            <td>
+                <a class="youtube-button" href="https://www.youtube.com/watch?v=UX6K7waag5Q"
+                   target="_blank" rel="noopener noreferrer">▶ We Dem Boyz</a>
+                <a class="youtube-button" href="https://www.youtube.com/watch?v=GbhPHPjJnic"
+                   target="_blank" rel="noopener noreferrer">▶ Stayin Out All Night</a>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row" style="text-align: left;">
+                <img src="./jake03.png" alt="" width="150" height="150"
+                     style="display: block; margin: 0 0 8px;">
+                O.N.I.F.C.
+            </th>
+            <td>
+                <a class="youtube-button" href="https://www.youtube.com/watch?v=TWHNr0BrNgo"
+                   target="_blank" rel="noopener noreferrer">▶ Work Hard, Play Hard</a>
+                <a class="youtube-button" href="https://www.youtube.com/watch?v=URdf7WX-nlc"
+                   target="_blank" rel="noopener noreferrer">▶ Remember You</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</section>
+<section aria-labelledby="see-you-again-heading">
+    <h2 id="see-you-again-heading">See You Again</h2>
+
+    <img src="./obi.png" alt=""
+         style="display: block; width: 100%; height: 20px;">
+
+    <p>「See You Again」は、映画『ワイルド・スピード SKY MISSION』のサウンドトラックに収録されたウィズ・カリファの曲です。ドミニクとブライアンの別れのシーンで流れる、とてもエモーショナルな曲です。</p>
+
+    <p>ブライアンは映画の中ではこれからも生き続けます。だから「さようなら」ではなく「また会おう」なのですね。</p>
+
+    <a href="https://youtu.be/cuJbcn4Qs2U?si=oSZJREDpE2RB2D56"
+       target="_blank" rel="noopener noreferrer"
+       style="display: block; max-width: 1000px; margin: 0 auto;">
+        <img src="./see02.png"
+             alt="See You AgainをYouTubeで見る（別タブ）"
+             style="display: block; width: 100%; height: auto;">
+    </a>
+</section>
+    </main>
+</body>
+</html>
