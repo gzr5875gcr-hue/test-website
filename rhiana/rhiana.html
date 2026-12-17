@@ -184,6 +184,8 @@
   const frames = [...stage.querySelectorAll(".umbrella-dancer img")];
   const rain = stage.querySelector(".umbrella-rain");
 
+  rain.style.zIndex = "10";
+
   const wait = ms =>
     new Promise(resolve => setTimeout(resolve, ms));
 
@@ -194,29 +196,32 @@
   }
 
   function dropRain() {
-    for (let i = 0; i < 20; i++) {
+    const edges = [
+      [7, 25],
+      [12, 26],
+      [20, 24],
+      [28, 23],
+      [35, 21],
+      [44, 17],
+      [53, 13]
+    ];
+
+    for (let i = 0; i < 28; i++) {
       const drop = document.createElement("span");
+      const point = edges[i % edges.length];
 
       drop.className = "umbrella-drop";
-
-      const leftSide = i % 2 === 0;
-
-      drop.style.left = (
-        leftSide
-          ? 12 + Math.random() * 23
-          : 65 + Math.random() * 23
-      ) + "%";
-
-      drop.style.top = "28%";
-      drop.style.animationDelay = Math.random() * 0.4 + "s";
+      drop.style.left = point[0] + "%";
+      drop.style.top = point[1] + "%";
+      drop.style.width = "3px";
+      drop.style.height = "23px";
+      drop.style.background =
+        "linear-gradient(transparent, #ffffff)";
+      drop.style.boxShadow = "0 0 6px #b9dcff";
+      drop.style.animationDuration = "1.5s";
+      drop.style.animationDelay = Math.random() * 0.8 + "s";
 
       rain.appendChild(drop);
-
-      drop.addEventListener(
-        "animationend",
-        () => drop.remove(),
-        { once: true }
-      );
     }
   }
 
@@ -230,12 +235,18 @@
       return;
     }
 
-    await wait(800);
-    showFrame(1);
+    while (true) {
+      rain.replaceChildren();
+      showFrame(0);
+      await wait(800);
 
-    await wait(900);
-    showFrame(2);
-    dropRain();
+      showFrame(1);
+      await wait(900);
+
+      showFrame(2);
+      dropRain();
+      await wait(3000);
+    }
   }
 
   if ("IntersectionObserver" in window) {
