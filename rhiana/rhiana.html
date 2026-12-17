@@ -93,76 +93,119 @@
 <style>
   .umbrella-stage {
     position: relative;
-    width: min(100%, 420px);
-margin: 0 auto;
-    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
     overflow: hidden;
-    background: #222;
+    background: #000;
   }
 
   .umbrella-dancer {
-    position: absolute;
-    inset: 0;
+    position: relative;
   }
 
   .umbrella-dancer img {
+    display: block;
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    object-position: right bottom;
+    object-position: center bottom;
+    opacity: 0;
+    transition: opacity 0.55s ease-in-out;
+  }
+
+  .umbrella-dancer img:first-child {
+    position: relative;
+    height: auto;
+  }
+
+  .umbrella-dancer img.active {
+    opacity: 1;
+  }
+
+  .umbrella-sparkle {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background-image:
+      radial-gradient(circle, #fff 0%, transparent 2px),
+      radial-gradient(circle, #ffffff88 0%, transparent 2px);
+    background-size: 87px 113px, 137px 97px;
+    background-position: 15px 20px, 40px 55px;
+  }
+
+  .umbrella-stage.finished .umbrella-sparkle {
+    animation: sparkle 1.6s ease-in-out forwards;
+  }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 0.6; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .umbrella-dancer img {
+      transition: none;
+    }
+    .umbrella-sparkle {
+      display: none;
+    }
   }
 </style>
 
 <div class="umbrella-stage">
   <div class="umbrella-dancer">
-    <img src="./closed.png" alt="傘を閉じたリアーナ">
-    <img src="./umbrella-pose.png" alt="ポーズをとるリアーナ" hidden>
-    <img src="./umbrella-open.png" alt="左上に傘を開いたリアーナ" hidden>
+    <img class="active" src="./closed.png" alt="傘を閉じたリアーナ">
+    <img src="./umbrella-pose.png" alt="ポーズをとるリアーナ">
+    <img src="./umbrella-open.png" alt="傘を開いたリアーナ">
   </div>
+  <div class="umbrella-sparkle" aria-hidden="true"></div>
 </div>
 
-<button type="button" id="umbrella-play">傘を開く</button>
-
 <script>
-  const dancer = document.querySelector(".umbrella-dancer");
-  const frames = [...dancer.querySelectorAll("img")];
-  const play = document.querySelector("#umbrella-play");
-  const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+  const stage = document.querySelector(".umbrella-stage");
+  const frames = [...stage.querySelectorAll("img")];
+
+  const wait = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
 
   function showFrame(index) {
     frames.forEach((frame, i) => {
-      frame.hidden = i !== index;
+      frame.classList.toggle("active", i === index);
     });
   }
 
-  play.addEventListener("click", async () => {
-    play.disabled = true;
-
-    try {
-      showFrame(0);
-
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        await dancer.animate(
-          [
-            { transform: "translateX(100%)" },
-            { transform: "translateX(0)" }
-          ],
-          { duration: 450, easing: "ease-out" }
-        ).finished;
-
-        showFrame(1);
-        await wait(140);
-      }
-
+  async function playUmbrella() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       showFrame(2);
-    } finally {
-      play.disabled = false;
+      return;
     }
-  });
-</script>
 
+    await wait(800);
+    showFrame(1);
+
+    await wait(900);
+    showFrame(2);
+
+    stage.classList.add("finished");
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        observer.disconnect();
+        playUmbrella();
+      }
+    }, { threshold: 0.15 });
+
+    observer.observe(stage);
+  } else {
+    playUmbrella();
+  }
+</script>
         <section class="music-videos" aria-labelledby="music-video-heading">
             <h2 id="music-video-heading">Profile</h2>
             <section class="music-videos" aria-labelledby="music-video-heading">
