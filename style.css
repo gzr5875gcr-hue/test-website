@@ -6,6 +6,20 @@
     <title>DOPE VIBES</title>
 
     <style>
+.top-banner {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.top-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
         .discography-obi {
             display: block;
             width: 100%;
