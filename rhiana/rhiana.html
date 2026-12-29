@@ -176,6 +176,21 @@
 .wiz-nav a:focus-visible {
     text-decoration: underline;
 }
+        .umbrella-stage .umbrella-dancer img {
+    visibility: visible;
+    opacity: 0;
+    transition: opacity 0.35s ease-in-out;
+}
+
+.umbrella-stage .umbrella-dancer img.active {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .umbrella-stage .umbrella-dancer img {
+        transition: none;
+    }
+}
 </style>
     </style>
 </head>
